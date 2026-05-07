@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Anamika & Aastha </title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<nav>
+    <h2>🌸 Fitness Tracker 🌸</h2>
+    <div class="nav-toggle">
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    </div>
+    <div class="nav-menu">
+        <a href="pro.html">🏠 Home</a>
+        <a href="index.html">👤 About Us</a>
+        <button onclick="toggleTheme()">🌙</button>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="students">
+        <div class="student">
+            <img src="WhatsApp Image 2026-05-06 at 13.05.36.jpeg" alt="Anamika" class="profile-img" onclick="rotateProfile()">
+            <h1>✨ Anamika ✨</h1>
+        </div>
+
+        <div class="student">
+            <img src="WhatsApp Image 2026-05-07 at 14.37.42.jpeg" alt="Aastha" class="profile-img" onclick="rotateProfile()">
+            <h1>✨ Aastha ✨</h1>
+        </div>
+    </div>
+
+    <p>
+        We are passionate students interested in web development and fitness.
+        This project reflects our interest in combining technology with a healthy lifestyle.
+        Aastha is a dedicated team member contributing to the web development and fitness aspects of this project.
+    </p>
+
+    <div class="info-section">
+        <h3>💪 Our Passion</h3>
+        <div class="passion-cards">
+            <div class="passion-card">
+                <div class="passion-emoji">💻</div>
+                <p>Web Development</p>
+            </div>
+            <div class="passion-card">
+                <div class="passion-emoji">🏃</div>
+                <p>Fitness Journey</p>
+            </div>
+            <div class="passion-card">
+                <div class="passion-emoji">🚀</div>
+                <p>Learning & Growing</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="skills">
+        <h3>🛠️ Skills</h3>
+        <span class="skill-tag">HTML</span>
+        <span class="skill-tag">CSS</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">Fitness</span>
+    </div>
+
+    <div class="achievements">
+        <h3>🎯 Goals</h3>
+        <div class="achievement-item">📱 Build amazing web apps</div>
+        <div class="achievement-item">🏆 Help others get fit</div>
+        <div class="achievement-item">📚 Keep learning & innovating</div>
+    </div>
+
+    <div class="social">
+        <h3>Connect With Me</h3>
+        <a href="https://www.linkedin.com/in/anamika-singh-a2889935a?utm_source=share_via&utm_content=profile&utm_medium=member_android" title="Anamika's LinkedIn">🔗</a>
+        <a href="mailto:anna19sngh@gmail.com" title="Email">📧</a>
+        <a href="https://www.linkedin.com/in/aastha-2b7021388?utm_source=share_via&utm_content=profile&utm_medium=member_android" title="Aastha's Linkedin">🔗</a>
+    </div>
+
+    <div class="mentor-section">
+        <h3>👨‍🏫 Our Mentor</h3>
+        <div class="mentor-card">
+            <img src="Abhishek  sir (Logo) - 1.png" alt="Dr. Abhishek" class="mentor-img">
+            <h2>Dr. Abhishek</h2>
+            <p class="mentor-title">Associate Professor & JavaScript Expert</p>
+            <a href="https://www.linkedin.com/in/dr-abhishek-thakur-00123321?utm_source=share_via&utm_content=profile&utm_medium=member_android" title="Dr. Abhishek's LinkedIn">🔗</a>
+            <p class="mentor-bio">
+                Dr. Abhishek is an experienced JavaScript teacher known for his excellent teaching skills and deep knowledge of web development. 
+                He explains programming concepts in a simple and practical manner, helping students understand JavaScript fundamentals as well as advanced topics effectively. 
+                His interactive teaching style and dedication to student learning make him a highly respected educator.
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleTheme() {
+    document.body.classList.toggle('dark');
+    localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+}
+
+function rotateProfile() {
+    const img = document.querySelector('.profile-img');
+    img.style.transform = 'translateY(-10px) rotateZ(360deg)';
+    setTimeout(() => {
+        img.style.transform = 'translateY(0) rotateZ(0deg)';
+    }, 600);
+}
+
+function toggleMenu() {
+    const navMenu = document.querySelector('.nav-menu');
+    navMenu.classList.toggle('active');
+}
+
+// Close menu when a link is clicked
+document.addEventListener('DOMContentLoaded', function() {
+    const navLinks = document.querySelectorAll('.nav-menu a');
+    navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+            document.querySelector('.nav-menu').classList.remove('active');
+        });
+    });
+});
+
+window.addEventListener('load', function() {
+    if (localStorage.getItem('theme') === 'dark') {
+        document.body.classList.add('dark');
+    }
+});
+</script>
+</body>
+</html>
